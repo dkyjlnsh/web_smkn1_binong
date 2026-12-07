@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BeritaController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\KuisController;
 use App\Http\Controllers\PesanController;
 use App\Http\Controllers\PimpinanController;
 use App\Http\Controllers\VisiMisiController;
+use App\Models\Banner;
 use App\Models\Berita;
 use App\Models\Dudi;
 use App\Models\Faq;
@@ -33,20 +35,26 @@ Route::get('/', function () {
     $misis     = VisiMisi::where('jenis', 'misi')->orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
     $jurusans  = Jurusan::orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
     $faqs      = Faq::orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
+    $banner    = Banner::where('aktif', true)->latest()->first();
     $kuisSoals = KuisSoal::with('opsis.jurusan')
         ->orderBy('urutan', 'asc')
         ->orderBy('id', 'asc')
         ->get();
 
-    return view('home', compact('beritas', 'pimpinans', 'gurus', 'dudis', 'visi', 'misis', 'jurusans', 'faqs', 'kuisSoals'));
+    return view('home', compact('beritas', 'pimpinans', 'gurus', 'dudis', 'visi', 'misis', 'jurusans', 'faqs', 'banner', 'kuisSoals'));
 })->name('home');
 
-Route::post('/kirim-pesan', [PesanController::class, 'store'])->name('pesan.store');
+Route::post('/kirim-pesan', [PesanController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('pesan.store');
+
 Route::get('/berita/{slug}', [BeritaController::class, 'show'])->name('berita.show');
 
 // ================= AUTENTIKASI ADMIN (URL RAHASIA) =================
 Route::get('/hihuu', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/hihuu', [AuthController::class, 'login'])->name('login.post');
+Route::post('/hihuu', [AuthController::class, 'login'])
+    ->middleware('throttle:10,1')
+    ->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // ================= PENGALIHAN UTAMA SETELAH LOGIN =================
@@ -63,6 +71,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
+
+    // Kelola Banner Sekolah
+    Route::get('/admin/banner', [BannerController::class, 'index'])->name('admin.banner');
+    Route::post('/admin/banner', [BannerController::class, 'store'])->name('admin.banner.store');
+    Route::put('/admin/banner/{banner}', [BannerController::class, 'update'])->name('admin.banner.update');
+    Route::delete('/admin/banner/{banner}', [BannerController::class, 'destroy'])->name('admin.banner.destroy');
 
     // Kelola Visi & Misi Sekolah
     Route::get('/admin/visi-misi', [VisiMisiController::class, 'index'])->name('admin.visimisi');

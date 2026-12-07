@@ -39,36 +39,6 @@
     }
     .btn-logout:hover { background: #334155; }
 
-    /* DASHBOARD SUMMARY CARDS */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px; margin-bottom: 24px;
-    }
-    .stat-card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
-      padding: 20px; display: flex; align-items: center; justify-content: space-between;
-      text-decoration: none; color: inherit;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .stat-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
-      border-color: #cbd5e1;
-    }
-    .stat-card.current { border-color: #fda4af; background: linear-gradient(to bottom right, #ffffff, #fff1f2); }
-    .stat-info .stat-label { font-size: 0.82rem; font-weight: 600; color: #64748b; margin-bottom: 6px; }
-    .stat-info .stat-value { font-size: 1.75rem; font-weight: 800; color: #0f172a; line-height: 1; }
-    .stat-icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .icon-red { background: #fee2e2; color: #c8102e; }
-    .icon-blue { background: #dbeafe; color: #1d4ed8; }
-    .icon-emerald { background: #d1fae5; color: #047857; }
-    .icon-amber { background: #fef3c7; color: #b45309; }
-    .icon-purple { background: #f3e8ff; color: #7e22ce; }
-
     /* CARDS */
     .card {
       background: #ffffff; padding: 28px; border-radius: 16px;
@@ -82,8 +52,19 @@
     .card-header h2 { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
 
     /* BUTTONS & ALERTS */
-    .btn-danger { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+    .btn-view {
+      background: #0284c7; color: #fff; border: none; padding: 6px 12px;
+      border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-view:hover { background: #0369a1; }
+    .btn-danger {
+      background: #ef4444; color: #fff; border: none; padding: 6px 12px;
+      border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+      transition: background 0.2s;
+    }
     .btn-danger:hover { background: #dc2626; }
+    .aksi-group { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
     .alert {
       background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
       padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 0.9rem; font-weight: 500;
@@ -92,69 +73,45 @@
     /* TABLE */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; vertical-align: top; }
+    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; vertical-align: middle; }
     th { background: #f8fafc; font-weight: 600; color: #475569; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
     tr:hover td { background: #f8fafc; }
     .email-link { color: #1d4ed8; text-decoration: none; font-weight: 500; }
     .email-link:hover { text-decoration: underline; }
+    .pesan-preview { max-width: 280px; color: #334155; }
+
+    /* MODAL */
+    .modal-bg {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px);
+      align-items: center; justify-content: center; padding: 20px; z-index: 99;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 560px; padding: 28px;
+      border-radius: 16px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;
+    }
+    .modal-header h2 { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+    .detail-meta {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 16px; font-size: 0.88rem;
+      display: grid; gap: 6px;
+    }
+    .detail-meta span { color: #64748b; font-weight: 500; }
+    .detail-isi {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 16px; font-size: 0.94rem; line-height: 1.65; color: #1e293b;
+      max-height: 300px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     @include('admin.partials.navbar')
-
-    <!-- DASHBOARD RINGKASAN DATA -->
-    <div class="stats-grid">
-      <a href="{{ route('admin.pimpinan') }}" class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Struktur Pimpinan</div>
-          <div class="stat-value">{{ \App\Models\Pimpinan::count() }}</div>
-        </div>
-        <div class="stat-icon icon-amber">
-          <i data-lucide="award"></i>
-        </div>
-      </a>
-
-      <a href="{{ route('admin.guru') }}" class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Tenaga Pendidik (Guru)</div>
-          <div class="stat-value">{{ \App\Models\Guru::count() }}</div>
-        </div>
-        <div class="stat-icon icon-blue">
-          <i data-lucide="users"></i>
-        </div>
-      </a>
-
-      <a href="{{ route('admin.dudi') }}" class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Mitra Industri (DUDI)</div>
-          <div class="stat-value">{{ \App\Models\Dudi::count() }}</div>
-        </div>
-        <div class="stat-icon icon-purple">
-          <i data-lucide="building-2"></i>
-        </div>
-      </a>
-
-      <a href="{{ route('admin.pesan') }}" class="stat-card current">
-        <div class="stat-info">
-          <div class="stat-label">Pesan Masuk</div>
-          <div class="stat-value">{{ \App\Models\Pesan::count() }}</div>
-        </div>
-        <div class="stat-icon icon-emerald">
-          <i data-lucide="mail"></i>
-        </div>
-      </a>
-
-      <a href="{{ route('admin.berita') }}" class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Berita Terbit</div>
-          <div class="stat-value">{{ \App\Models\Berita::tayang()->count() }}</div>
-        </div>
-        <div class="stat-icon icon-red">
-          <i data-lucide="newspaper"></i>
-        </div>
-      </a>
-    </div>
 
     @if(session('sukses'))
       <div class="alert">✓ {{ session('sukses') }}</div>
@@ -181,13 +138,25 @@
                 <td style="white-space: nowrap;">{{ $pesan->created_at->format('d M Y, H:i') }}</td>
                 <td><strong>{{ $pesan->nama }}</strong></td>
                 <td><a href="mailto:{{ $pesan->email }}" class="email-link">{{ $pesan->email }}</a></td>
-                <td>{{ $pesan->pesan }}</td>
+                <td class="pesan-preview">{{ \Illuminate\Support\Str::limit($pesan->pesan, 60) }}</td>
                 <td>
-                  <form action="{{ route('admin.pesan.destroy', $pesan->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus pesan ini?');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn-danger">Hapus</button>
-                  </form>
+                  <div class="aksi-group">
+                    <button
+                      type="button"
+                      class="btn-view"
+                      onclick="bukaDetailPesan(
+                        {{ json_encode($pesan->created_at->format('d M Y, H:i')) }},
+                        {{ json_encode($pesan->nama) }},
+                        {{ json_encode($pesan->email) }},
+                        {{ json_encode($pesan->pesan) }}
+                      )"
+                    >Lihat</button>
+                    <form action="{{ route('admin.pesan.destroy', $pesan->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus pesan ini?');">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="btn-danger">Hapus</button>
+                    </form>
+                  </div>
                 </td>
               </tr>
             @empty
@@ -201,8 +170,50 @@
     </div>
   </div>
 
+  <!-- MODAL DETAIL PESAN -->
+  <div class="modal-bg" id="modalDetailPesan" onclick="if(event.target === this) tutupDetailPesan()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Detail Pesan Masuk</h2>
+        <button type="button" onclick="tutupDetailPesan()" style="background: none; border: none; font-size: 1.3rem; color: #64748b; cursor: pointer;">&times;</button>
+      </div>
+
+      <div class="detail-meta">
+        <div><span>Tanggal Kirim:</span> <strong id="detailTanggal"></strong></div>
+        <div><span>Nama Pengirim:</span> <strong id="detailNama"></strong></div>
+        <div><span>Email:</span> <a id="detailEmail" href="#" class="email-link"></a></div>
+      </div>
+
+      <div style="font-size: 0.84rem; font-weight: 600; color: #475569; margin-bottom: 6px;">Isi Pesan Lengkap:</div>
+      <div class="detail-isi" id="detailIsi"></div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <a id="btnBalasEmail" href="#" style="text-decoration: none; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;">Balas via Email</a>
+        <button type="button" onclick="tutupDetailPesan()" style="padding: 10px 16px; border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; cursor: pointer; font-weight: 600;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     lucide.createIcons();
+
+    function bukaDetailPesan(tanggal, nama, email, isi) {
+      document.getElementById('detailTanggal').textContent = tanggal;
+      document.getElementById('detailNama').textContent = nama;
+
+      const emailLink = document.getElementById('detailEmail');
+      emailLink.textContent = email;
+      emailLink.href = 'mailto:' + email;
+
+      document.getElementById('btnBalasEmail').href = 'mailto:' + email + '?subject=Balasan%20Pesan%20-%20SMKN%201%20Binong';
+      document.getElementById('detailIsi').textContent = isi;
+
+      document.getElementById('modalDetailPesan').classList.add('show');
+    }
+
+    function tutupDetailPesan() {
+      document.getElementById('modalDetailPesan').classList.remove('show');
+    }
   </script>
 </body>
 </html>

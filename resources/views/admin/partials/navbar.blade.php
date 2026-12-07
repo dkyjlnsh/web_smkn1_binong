@@ -11,6 +11,9 @@
       <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
         <i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i> Dashboard
       </a>
+      <a href="{{ route('admin.banner') }}" class="{{ request()->routeIs('admin.banner') ? 'active' : '' }}">
+        <i data-lucide="image" style="width:16px;height:16px;"></i> Banner
+      </a>
       <a href="{{ route('admin.visimisi') }}" class="{{ request()->routeIs('admin.visimisi') ? 'active' : '' }}">
         <i data-lucide="target" style="width:16px;height:16px;"></i> Visi &amp; Misi
       </a>

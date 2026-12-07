@@ -49,8 +49,14 @@
   </div>
 </header>
 
-<section class="hero" id="home">
-  <div class="blueprint-bg"></div>
+<section
+  class="hero"
+  id="home"
+  @if(isset($banner) && $banner?->gambar)
+    style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.84) 0%, rgba(24, 24, 27, 0.72) 55%, rgba(200, 16, 46, 0.28) 100%), url('{{ asset('storage/' . $banner->gambar) }}') center center / cover no-repeat;"
+  @endif
+>
+  <div class="blueprint-bg" @if(isset($banner) && $banner?->gambar) style="opacity: 0.16;" @endif></div>
   <div class="hero-inner container">
     <div class="eyebrow">STARBIN (Sekolah Ketarunaan Binong)</div>
     <h1>Merakit Keterampilan &amp;<br>Membangun <span class="accent">Masa Depan.</span></h1>

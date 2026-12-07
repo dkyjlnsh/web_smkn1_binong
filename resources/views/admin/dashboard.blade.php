@@ -89,6 +89,7 @@
     .icon-indigo { background: #e0e7ff; color: #4338ca; }
     .icon-pink { background: #fce7f3; color: #be185d; }
     .icon-cyan { background: #cffafe; color: #0e7490; }
+    .icon-orange { background: #ffedd5; color: #c2410c; }
 
     .menu-count { font-size: 1.85rem; font-weight: 800; color: #0f172a; line-height: 1; text-align: right; }
     .menu-sub { font-size: 0.75rem; font-weight: 600; color: #b45309; margin-top: 4px; text-align: right; }
@@ -108,7 +109,7 @@
     <div class="welcome-card">
       <div>
         <h2>Selamat Datang di Panel Admin!</h2>
-        <p>Pilih menu pengelolaan konten di bawah ini untuk memperbarui visi &amp; misi, kompetensi keahlian (jurusan), kuis rekomendasi jurusan, FAQ, struktur pimpinan, data tenaga pendidik, mitra industri (DUDI), memeriksa pesan masuk, atau menulis berita sekolah.</p>
+        <p>Pilih menu pengelolaan konten di bawah ini untuk memperbarui banner beranda, visi &amp; misi, kompetensi keahlian (jurusan), kuis rekomendasi jurusan, FAQ, struktur pimpinan, data tenaga pendidik, mitra industri (DUDI), memeriksa pesan masuk, atau menulis berita sekolah.</p>
       </div>
       <a href="{{ url('/') }}" target="_blank" class="btn-visit">
         Lihat Halaman Publik <i data-lucide="external-link" style="width:16px;height:16px;"></i>
@@ -118,6 +119,21 @@
     <!-- PILIHAN MENU UTAMA -->
     <div class="section-title">Menu Pengelolaan Konten</div>
     <div class="menu-grid">
+      <a href="{{ route('admin.banner') }}" class="menu-card">
+        <div>
+          <div class="menu-top">
+            <div class="menu-icon icon-orange"><i data-lucide="image"></i></div>
+            <div>
+              <div class="menu-count">{{ \App\Models\Banner::count() }}</div>
+              <div class="menu-sub">banner</div>
+            </div>
+          </div>
+          <h3>Banner Beranda</h3>
+          <p>Unggah, ganti, atau hapus foto latar gedung/kegiatan sekolah pada tampilan utama.</p>
+        </div>
+        <span class="menu-action">Buka Menu Banner →</span>
+      </a>
+
       <a href="{{ route('admin.visimisi') }}" class="menu-card">
         <div>
           <div class="menu-top">

@@ -39,36 +39,6 @@
     }
     .btn-logout:hover { background: #334155; }
 
-    /* DASHBOARD SUMMARY CARDS */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px; margin-bottom: 24px;
-    }
-    .stat-card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
-      padding: 20px; display: flex; align-items: center; justify-content: space-between;
-      text-decoration: none; color: inherit;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .stat-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
-      border-color: #cbd5e1;
-    }
-    .stat-card.current { border-color: #fda4af; background: linear-gradient(to bottom right, #ffffff, #fff1f2); }
-    .stat-info .stat-label { font-size: 0.82rem; font-weight: 600; color: #64748b; margin-bottom: 6px; }
-    .stat-info .stat-value { font-size: 1.75rem; font-weight: 800; color: #0f172a; line-height: 1; }
-    .stat-icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .icon-red { background: #fee2e2; color: #c8102e; }
-    .icon-blue { background: #dbeafe; color: #1d4ed8; }
-    .icon-emerald { background: #d1fae5; color: #047857; }
-    .icon-amber { background: #fef3c7; color: #b45309; }
-    .icon-purple { background: #f3e8ff; color: #7e22ce; }
-
     /* CARDS & FORMS */
     .card {
       background: #ffffff; padding: 28px; border-radius: 16px;
@@ -128,59 +98,6 @@
 <body>
   <div class="container">
     @include('admin.partials.navbar')
-
-    <!-- DASHBOARD RINGKASAN DATA -->
-    <div class="stats-grid">
-      <a href="{{ route('admin.pimpinan') }}" class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Struktur Pimpinan</div>
-          <div class="stat-value">{{ \App\Models\Pimpinan::count() }}</div>
-        </div>
-        <div class="stat-icon icon-amber">
-          <i data-lucide="award"></i>
-        </div>
-      </a>
-
-      <a href="{{ route('admin.guru') }}" class="stat-card current">
-        <div class="stat-info">
-          <div class="stat-label">Tenaga Pendidik (Guru)</div>
-          <div class="stat-value">{{ \App\Models\Guru::count() }}</div>
-        </div>
-        <div class="stat-icon icon-blue">
-          <i data-lucide="users"></i>
-        </div>
-      </a>
-
-      <a href="{{ route('admin.dudi') }}" class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Mitra Industri (DUDI)</div>
-          <div class="stat-value">{{ \App\Models\Dudi::count() }}</div>
-        </div>
-        <div class="stat-icon icon-purple">
-          <i data-lucide="building-2"></i>
-        </div>
-      </a>
-
-      <a href="{{ route('admin.pesan') }}" class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Pesan Masuk</div>
-          <div class="stat-value">{{ \App\Models\Pesan::count() }}</div>
-        </div>
-        <div class="stat-icon icon-emerald">
-          <i data-lucide="mail"></i>
-        </div>
-      </a>
-
-      <a href="{{ route('admin.berita') }}" class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Berita Terbit</div>
-          <div class="stat-value">{{ \App\Models\Berita::tayang()->count() }}</div>
-        </div>
-        <div class="stat-icon icon-red">
-          <i data-lucide="newspaper"></i>
-        </div>
-      </a>
-    </div>
 
     @if(session('sukses'))
       <div class="alert">✓ {{ session('sukses') }}</div>
