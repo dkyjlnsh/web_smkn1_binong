@@ -7,6 +7,7 @@ use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\DudiController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\KeunggulanController;
 use App\Http\Controllers\KuisController;
 use App\Http\Controllers\PesanController;
 use App\Http\Controllers\PimpinanController;
@@ -17,6 +18,7 @@ use App\Models\Dudi;
 use App\Models\Faq;
 use App\Models\Guru;
 use App\Models\Jurusan;
+use App\Models\Keunggulan;
 use App\Models\KuisSoal;
 use App\Models\Pimpinan;
 use App\Models\VisiMisi;
@@ -28,27 +30,32 @@ Route::get('/', function () {
         ->orderByRaw('COALESCE(jadwal_tayang, created_at) DESC')
         ->take(3)
         ->get();
-    $pimpinans = Pimpinan::orderBy('urutan', 'asc')->get();
-    $gurus     = Guru::orderBy('urutan', 'asc')->orderBy('nama', 'asc')->get();
-    $dudis     = Dudi::orderBy('urutan', 'asc')->orderBy('nama', 'asc')->get();
-    $visi      = VisiMisi::where('jenis', 'visi')->first();
-    $misis     = VisiMisi::where('jenis', 'misi')->orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
-    $jurusans  = Jurusan::orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
-    $faqs      = Faq::orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
-    $banner    = Banner::where('aktif', true)->latest()->first();
-    $kuisSoals = KuisSoal::with('opsis.jurusan')
+    $totalBerita = Berita::tayang()->count();
+    $pimpinans   = Pimpinan::orderBy('urutan', 'asc')->get();
+    $gurus       = Guru::orderBy('urutan', 'asc')->orderBy('nama', 'asc')->take(4)->get();
+    $totalGuru   = Guru::count();
+    $dudis       = Dudi::orderBy('urutan', 'asc')->orderBy('nama', 'asc')->get();
+    $visi        = VisiMisi::where('jenis', 'visi')->first();
+    $misis       = VisiMisi::where('jenis', 'misi')->orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
+    $keunggulans = Keunggulan::orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
+    $jurusans    = Jurusan::orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
+    $faqs        = Faq::orderBy('urutan', 'asc')->orderBy('id', 'asc')->get();
+    $banner      = Banner::where('aktif', true)->latest()->first();
+    $kuisSoals   = KuisSoal::with('opsis.jurusan')
         ->orderBy('urutan', 'asc')
         ->orderBy('id', 'asc')
         ->get();
 
-    return view('home', compact('beritas', 'pimpinans', 'gurus', 'dudis', 'visi', 'misis', 'jurusans', 'faqs', 'banner', 'kuisSoals'));
+    return view('home', compact('beritas', 'totalBerita', 'pimpinans', 'gurus', 'totalGuru', 'dudis', 'visi', 'misis', 'keunggulans', 'jurusans', 'faqs', 'banner', 'kuisSoals'));
 })->name('home');
 
 Route::post('/kirim-pesan', [PesanController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('pesan.store');
 
+Route::get('/berita', [BeritaController::class, 'arsip'])->name('berita.index');
 Route::get('/berita/{slug}', [BeritaController::class, 'show'])->name('berita.show');
+Route::get('/guru', [GuruController::class, 'arsip'])->name('guru.index');
 
 // ================= AUTENTIKASI ADMIN (URL RAHASIA) =================
 Route::get('/hihuu', [AuthController::class, 'showLogin'])->name('login');
@@ -84,6 +91,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/misi', [VisiMisiController::class, 'storeMisi'])->name('admin.misi.store');
     Route::put('/admin/misi/{id}', [VisiMisiController::class, 'updateMisi'])->name('admin.misi.update');
     Route::delete('/admin/misi/{id}', [VisiMisiController::class, 'destroyMisi'])->name('admin.misi.destroy');
+
+    // Kelola Keunggulan Sekolah
+    Route::get('/admin/keunggulan', [KeunggulanController::class, 'index'])->name('admin.keunggulan');
+    Route::post('/admin/keunggulan', [KeunggulanController::class, 'store'])->name('admin.keunggulan.store');
+    Route::put('/admin/keunggulan/{keunggulan}', [KeunggulanController::class, 'update'])->name('admin.keunggulan.update');
+    Route::delete('/admin/keunggulan/{keunggulan}', [KeunggulanController::class, 'destroy'])->name('admin.keunggulan.destroy');
 
     // Kelola Kompetensi Keahlian (Jurusan)
     Route::get('/admin/jurusan', [JurusanController::class, 'index'])->name('admin.jurusan');

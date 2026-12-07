@@ -14,6 +14,34 @@ class GuruController extends Controller
         return view('admin.guru', compact('gurus'));
     }
 
+    public function arsip(Request $request)
+    {
+        $query = Guru::orderBy('urutan', 'asc')->orderBy('nama', 'asc');
+
+        if ($request->filled('cari')) {
+            $keyword = $request->cari;
+            $query->where(function ($q) use ($keyword) {
+                $q->where('nama', 'like', '%' . $keyword . '%')
+                  ->orWhere('nip', 'like', '%' . $keyword . '%')
+                  ->orWhere('mapel', 'like', '%' . $keyword . '%');
+            });
+        }
+
+        if ($request->filled('mapel') && $request->mapel !== 'semua') {
+            $query->where('mapel', $request->mapel);
+        }
+
+        $gurus = $query->paginate(12)->withQueryString();
+
+        $mapels = Guru::whereNotNull('mapel')
+            ->where('mapel', '!=', '')
+            ->distinct()
+            ->orderBy('mapel', 'asc')
+            ->pluck('mapel');
+
+        return view('guru.index', compact('gurus', 'mapels'));
+    }
+
     public function store(Request $request)
     {
         $request->validate([

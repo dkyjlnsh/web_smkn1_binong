@@ -109,7 +109,7 @@
     <div class="welcome-card">
       <div>
         <h2>Selamat Datang di Panel Admin!</h2>
-        <p>Pilih menu pengelolaan konten di bawah ini untuk memperbarui banner beranda, visi &amp; misi, kompetensi keahlian (jurusan), kuis rekomendasi jurusan, FAQ, struktur pimpinan, data tenaga pendidik, mitra industri (DUDI), memeriksa pesan masuk, atau menulis berita sekolah.</p>
+        <p>Pilih menu pengelolaan konten di bawah ini untuk memperbarui banner beranda, visi &amp; misi, keunggulan sekolah, kompetensi keahlian (jurusan), kuis rekomendasi jurusan, FAQ, struktur pimpinan, data tenaga pendidik, mitra industri (DUDI), memeriksa pesan masuk, atau menulis berita sekolah.</p>
       </div>
       <a href="{{ url('/') }}" target="_blank" class="btn-visit">
         Lihat Halaman Publik <i data-lucide="external-link" style="width:16px;height:16px;"></i>
@@ -147,6 +147,21 @@
           <p>Perbarui pernyataan Visi dan kelola daftar poin Misi sekolah secara fleksibel.</p>
         </div>
         <span class="menu-action">Buka Menu Visi &amp; Misi →</span>
+      </a>
+
+      <a href="{{ route('admin.keunggulan') }}" class="menu-card">
+        <div>
+          <div class="menu-top">
+            <div class="menu-icon icon-amber"><i data-lucide="sparkles"></i></div>
+            <div>
+              <div class="menu-count">{{ \App\Models\Keunggulan::count() }}</div>
+              <div class="menu-sub">poin keunggulan</div>
+            </div>
+          </div>
+          <h3>Keunggulan Sekolah</h3>
+          <p>Tambah, ubah, atau hapus poin keunggulan utama ("Mengapa Starbin") di beranda.</p>
+        </div>
+        <span class="menu-action">Buka Menu Keunggulan →</span>
       </a>
 
       <a href="{{ route('admin.jurusan') }}" class="menu-card">

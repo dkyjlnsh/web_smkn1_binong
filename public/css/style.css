@@ -300,6 +300,26 @@ section { padding: 96px 0; position: relative; }
   color: var(--red); font-weight: 600; flex-shrink: 0; margin-top: 2px;
 }
 
+/* ===== GRID TENAGA PENDIDIK (4 SEJAJAR DI LAPTOP) ===== */
+.guru-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.guru-grid .guru-photo {
+  width: 100%;
+  max-width: 155px;
+  height: 185px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: top;
+  margin: 0 auto 16px;
+  border: 2px solid #e5e7eb;
+  background: #f8fafc;
+  display: block;
+}
+
 /* ===== KEUNGGULAN ===== */
 .section-keunggulan { background: var(--off-white); border-top: 1px solid var(--line); }
 .keunggulan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
@@ -440,6 +460,9 @@ footer { background: #111113; color: rgba(255, 255, 255, 0.68); padding: 36px 0;
 .wa-floating:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5); }
 
 /* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .guru-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 900px) {
   .profil-grid, .kontak-grid { grid-template-columns: 1fr; }
   .jurusan-grid { grid-template-columns: repeat(2, 1fr); }
@@ -461,6 +484,9 @@ footer { background: #111113; color: rgba(255, 255, 255, 0.68); padding: 36px 0;
   .profil-card { padding: 28px 24px; }
   .quiz-box { padding: 32px 20px; }
   .stat { padding-right: 20px; margin-right: 20px; margin-bottom: 12px; }
+}
+@media (max-width: 540px) {
+  .guru-grid { grid-template-columns: 1fr; }
 }
 
 .menu-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 999; }

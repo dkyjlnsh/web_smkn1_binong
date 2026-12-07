@@ -168,28 +168,36 @@
 
     <!-- ================= 2. DAFTAR TENAGA PENDIDIK (DI BAWAH KEPALA SEKOLAH) ================= -->
     <div style="margin-bottom: 64px;">
-      <div class="section-head reveal" style="margin-bottom: 32px; max-width: 100%;">
-        <span class="eyebrow-dark">Tentang Kami · Tenaga Pendidik</span>
-        <h2>Daftar Guru &amp; Tenaga Pendidik</h2>
-        <p style="max-width: 650px;">Pendidik profesional yang membimbing siswa secara akademik maupun praktik kejuruan di SMKN 1 Binong.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px;">
+        <div class="section-head reveal" style="margin-bottom: 0; max-width: 100%;">
+          <span class="eyebrow-dark">Tentang Kami · Tenaga Pendidik</span>
+          <h2>Daftar Guru &amp; Tenaga Pendidik</h2>
+          <p style="max-width: 650px;">Pendidik profesional yang membimbing siswa secara akademik maupun praktik kejuruan di SMKN 1 Binong.</p>
+        </div>
+
+        @if(isset($totalGuru) && $totalGuru > 4)
+          <a href="{{ route('guru.index') }}" class="btn btn-primary" style="white-space: nowrap;">
+            Lihat Semua Guru ({{ $totalGuru }}) <span class="btn-arrow">→</span>
+          </a>
+        @endif
       </div>
 
       @if(isset($gurus) && $gurus->isNotEmpty())
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 280px)); gap: 22px;">
+        <div class="guru-grid">
           @foreach($gurus as $guru)
-            <div class="reveal" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 22px 18px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
+            <div class="reveal" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px 16px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
               <img 
                 src="{{ $guru->foto ? asset('storage/' . $guru->foto) : asset('assets/logo.jpg.png') }}" 
                 alt="{{ $guru->nama }}" 
-                style="width: 155px; height: 190px; border-radius: 12px; object-fit: cover; object-position: top; margin: 0 auto 16px; border: 2px solid #e5e7eb; background: #f8fafc;">
+                class="guru-photo">
               <div style="display: inline-block; font-size: 0.72rem; font-weight: 600; color: #1d4ed8; background: #eff6ff; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px;">
                 {{ $guru->mapel }}
               </div>
-              <h4 style="font-size: 1rem; font-weight: 700; color: #18181b; margin-bottom: 4px;">
+              <h4 style="font-size: 0.98rem; font-weight: 700; color: #18181b; margin-bottom: 4px;">
                 {{ $guru->nama }}
               </h4>
               @if($guru->nip)
-                <p style="font-size: 0.78rem; color: #64748b; font-family: 'JetBrains Mono', monospace;">
+                <p style="font-size: 0.76rem; color: #64748b; font-family: 'JetBrains Mono', monospace;">
                   NIP. {{ $guru->nip }}
                 </p>
               @endif
@@ -238,7 +246,7 @@
   </div>
 </section>
 
-<!-- ================= SEKSI KEUNGGULAN UTAMA ================= -->
+<!-- ================= SEKSI KEUNGGULAN UTAMA (DINAMIS DARI ADMIN) ================= -->
 <section id="keunggulan" class="section-keunggulan">
   <div class="container">
     <div class="section-head reveal" style="max-width: 100%;">
@@ -248,21 +256,31 @@
     </div>
     
     <div class="keunggulan-grid">
-      <div class="k-card reveal">
-        <div class="k-badge">01</div>
-        <h3>Pendidikan Ketarunaan</h3>
-        <p>Menerapkan basis ketarunaan untuk membentuk kedisiplinan tingkat tinggi, fisik prima, dan mental tangguh siap industri.</p>
-      </div>
-      <div class="k-card reveal">
-        <div class="k-badge">02</div>
-        <h3>Kurikulum Berbasis Industri</h3>
-        <p>Materi pembelajaran diselaraskan langsung dengan kebutuhan dunia bisnis masa kini agar materi praktik selalu relevan.</p>
-      </div>
-      <div class="k-card reveal">
-        <div class="k-badge">03</div>
-        <h3>Fasilitas Bengkel &amp; Lab Modern</h3>
-        <p>Setiap program keahlian ditunjang dengan ruang praktik kerja komparatif yang lengkap sesuai standar operasional perusahaan.</p>
-      </div>
+      @if(isset($keunggulans) && $keunggulans->isNotEmpty())
+        @foreach($keunggulans as $index => $item)
+          <div class="k-card reveal">
+            <div class="k-badge">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</div>
+            <h3>{{ $item->judul }}</h3>
+            <p>{{ $item->deskripsi }}</p>
+          </div>
+        @endforeach
+      @else
+        <div class="k-card reveal">
+          <div class="k-badge">01</div>
+          <h3>Pendidikan Ketarunaan</h3>
+          <p>Menerapkan basis ketarunaan untuk membentuk kedisiplinan tingkat tinggi, fisik prima, dan mental tangguh siap industri.</p>
+        </div>
+        <div class="k-card reveal">
+          <div class="k-badge">02</div>
+          <h3>Kurikulum Berbasis Industri</h3>
+          <p>Materi pembelajaran diselaraskan langsung dengan kebutuhan dunia bisnis masa kini agar materi praktik selalu relevan.</p>
+        </div>
+        <div class="k-card reveal">
+          <div class="k-badge">03</div>
+          <h3>Fasilitas Bengkel &amp; Lab Modern</h3>
+          <p>Setiap program keahlian ditunjang dengan ruang praktik kerja komparatif yang lengkap sesuai standar operasional perusahaan.</p>
+        </div>
+      @endif
     </div>
   </div>
 </section>
@@ -278,11 +296,39 @@
     <div class="jurusan-grid">
       @if(isset($jurusans) && $jurusans->isNotEmpty())
         @foreach($jurusans as $index => $jurusan)
-          <div class="jur-card reveal">
-            <div class="jur-code">{{ strtoupper($jurusan->kode) }} · {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</div>
-            <div class="jur-icon"><i data-lucide="{{ $jurusan->ikon ?: 'graduation-cap' }}"></i></div>
+          <div class="jur-card reveal" style="display: flex; flex-direction: column;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px;">
+              @if($jurusan->gambar)
+                <div style="width: 68px; height: 68px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
+                  <img
+                    src="{{ asset('storage/' . $jurusan->gambar) }}"
+                    alt="Logo {{ $jurusan->nama }}"
+                    style="width: 100%; height: 100%; object-fit: contain; display: block;"
+                  >
+                </div>
+              @else
+                <div class="jur-icon" style="margin-bottom: 0;"><i data-lucide="{{ $jurusan->ikon ?: 'graduation-cap' }}"></i></div>
+              @endif
+              <div class="jur-code" style="margin-bottom: 0;">{{ strtoupper($jurusan->kode) }} · {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</div>
+            </div>
+
             <h3>{{ $jurusan->nama }}</h3>
-            <p>{{ $jurusan->deskripsi }}</p>
+            <p style="flex: 1;">{{ $jurusan->deskripsi }}</p>
+
+            @if(!empty($jurusan->prospek))
+              <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 8px;">
+                  Prospek Karir
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                  @foreach(array_filter(array_map('trim', explode(',', $jurusan->prospek))) as $karir)
+                    <span style="display: inline-block; font-size: 0.76rem; font-weight: 600; color: #334155; background: #f1f5f9; border: 1px solid #e2e8f0; padding: 3px 10px; border-radius: 999px;">
+                      {{ $karir }}
+                    </span>
+                  @endforeach
+                </div>
+              </div>
+            @endif
           </div>
         @endforeach
       @else
@@ -339,10 +385,18 @@
 <!-- ================= SEKSI BERITA & KEGIATAN SEKOLAH ================= -->
 <section id="berita" style="padding: 80px 0; background: #fafafa;">
   <div class="container">
-    <div class="section-head reveal" style="max-width: 100%;">
-      <span class="eyebrow-dark">Kabar Terkini</span>
-      <h2>Berita &amp; Kegiatan Sekolah</h2>
-      <p style="max-width: 650px;">Informasi prestasi siswa, pengumuman akademik, dan aktivitas terbaru di SMKN 1 Binong.</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px;">
+      <div class="section-head reveal" style="max-width: 100%; margin-bottom: 0;">
+        <span class="eyebrow-dark">Kabar Terkini</span>
+        <h2>Berita &amp; Kegiatan Sekolah</h2>
+        <p style="max-width: 650px;">Informasi prestasi siswa, pengumuman akademik, dan aktivitas terbaru di SMKN 1 Binong.</p>
+      </div>
+
+      @if(isset($totalBerita) && $totalBerita > 3)
+        <a href="{{ route('berita.index') }}" class="btn btn-primary" style="white-space: nowrap;">
+          Lihat Semua Berita ({{ $totalBerita }}) <span class="btn-arrow">→</span>
+        </a>
+      @endif
     </div>
 
     @if(isset($beritas) && $beritas->isNotEmpty())

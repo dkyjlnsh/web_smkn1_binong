@@ -16,6 +16,34 @@ class BeritaController extends Controller
         return view('admin.berita', compact('beritas'));
     }
 
+    public function arsip(Request $request)
+    {
+        $query = Berita::tayang()
+            ->orderByRaw('COALESCE(jadwal_tayang, created_at) DESC');
+
+        if ($request->filled('cari')) {
+            $keyword = $request->cari;
+            $query->where(function ($q) use ($keyword) {
+                $q->where('judul', 'like', '%' . $keyword . '%')
+                  ->orWhere('isi', 'like', '%' . $keyword . '%');
+            });
+        }
+
+        if ($request->filled('kategori') && $request->kategori !== 'semua') {
+            $query->where('kategori', $request->kategori);
+        }
+
+        $beritas = $query->paginate(9)->withQueryString();
+
+        $kategoris = Berita::tayang()
+            ->whereNotNull('kategori')
+            ->where('kategori', '!=', '')
+            ->distinct()
+            ->pluck('kategori');
+
+        return view('berita.index', compact('beritas', 'kategoris'));
+    }
+
     public function store(Request $request)
     {
         $request->validate([

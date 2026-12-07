@@ -17,6 +17,9 @@
       <a href="{{ route('admin.visimisi') }}" class="{{ request()->routeIs('admin.visimisi') ? 'active' : '' }}">
         <i data-lucide="target" style="width:16px;height:16px;"></i> Visi &amp; Misi
       </a>
+      <a href="{{ route('admin.keunggulan') }}" class="{{ request()->routeIs('admin.keunggulan*') ? 'active' : '' }}">
+        <i data-lucide="sparkles" style="width:16px;height:16px;"></i> Keunggulan
+      </a>
       <a href="{{ route('admin.jurusan') }}" class="{{ request()->routeIs('admin.jurusan') ? 'active' : '' }}">
         <i data-lucide="layers" style="width:16px;height:16px;"></i> Jurusan
       </a>
